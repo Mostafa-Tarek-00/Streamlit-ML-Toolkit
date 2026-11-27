@@ -1,93 +1,58 @@
-# Streamlit-ML-Toolkit
+# Streamlit ML Toolkit
 
-Streamlit-ML-Toolkit is a Python project that aims to simplify the process of building and evaluating machine learning pipelines. The project provides an automated pipeline that performs data preprocessing, feature selection, algorithm selection, and model evaluation, with the flexibility to choose between classification and regression tasks.
+Upload a CSV or Excel file and go from raw data to a compared set of trained models in the browser, with no code. Every preprocessing step is explained on screen as it happens.
 
-## Table of Contents
-- [Introduction](#introduction)
-- [Features](#features)
- <!---- [Video Overview](#video-overview)-->
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [Project Coming Updates](#project-coming-updates)
-
-## Introduction
-
-Welcome to the Streamlit-ML-Toolkit! This Python project is designed to simplify the complex process of building and evaluating machine learning pipelines. Whether you're a data scientist, a machine learning enthusiast, or someone looking to streamline your data analysis tasks, this toolkit is here to assist you. It provides an automated pipeline that takes care of data preprocessing, feature selection, algorithm selection, and model evaluation, all while offering the flexibility to choose between classification and regression tasks.
+<p align="center">
+  <img src="assets/model-comparison.png" width="620" alt="Automatic mode: seven classifiers ranked by accuracy on the Iris dataset, with Logistic Regression best at 1.0000">
+  <br><sub>Automatic modelling on the Iris dataset: seven classifiers ranked, with a dummy baseline for reference</sub>
+</p>
 
 ## Features
 
-- Automated data preprocessing including handling missing values, label encoding, and data type conversion.
-- Interactive GUI for selecting and dropping columns, and choosing the target column.
-- Visualization of data distribution using histograms.
-- Customize the visualization by selecting different numerical columns to display histograms
-- Option to choose between classification and regression tasks.
-- Selection of various machine learning algorithms for the chosen task.
-- Model evaluation metrics displayed through a popup window.
+**Preprocessing, two modes**
+- **Automatic:** text columns holding numbers become numeric; rows with nulls are dropped when a column has 30% nulls or fewer, otherwise nulls are filled (median for numbers, mode for text); remaining text columns are label-encoded. Each step is logged in the app.
+- **Manual:** choose per column how to handle nulls: mode or drop for text; mean, median, or drop for numbers.
 
-<!--## Video Overview
+**Exploration**
+- Drop columns and pick the target from dropdowns.
+- Optional plots: a histogram per feature, summary statistics, box plots, a pair plot, count plots, and a correlation heatmap.
 
-🎥 Watch this short video to see Streamlit-ML-Toolkit in action:
+**Modelling, two modes**
+- **Automatic:** trains several models and ranks them. A text target runs classification (Random Forest, SVC, Logistic Regression, KNN, Decision Tree, Naive Bayes, plus a most-frequent dummy baseline, ranked by accuracy); a numeric target runs regression (Random Forest, Linear Regression, SVR, Decision Tree, ranked by R²).
+- **Manual:** pick one algorithm and see its metrics.
+  - Classification: Logistic Regression, KNN, XGBoost, or SVM; accuracy and macro precision, recall, and F1.
+  - Regression: Linear, Lasso, Ridge, XGBoost, KNN, or SVR; R², MAE, MSE, and RMSE.
 
-[![AutoML-Pipeline Video](https://img.youtube.com/vi/EVEbTLVU-Ws/0.jpg)](https://www.youtube.com/watch?v=EVEbTLVU-Ws)
+<p align="center">
+  <img src="assets/automatic-preprocessing.png" width="480" alt="Upload screen with the Automatic preprocessing mode selected and the detected column types">
+  <br><sub>Upload and automatic preprocessing</sub>
+</p>
 
-[Click here to watch the video](https://www.youtube.com/watch?v=EVEbTLVU-Ws)-->
+## Project structure
 
-## Getting Started
+| File | Role |
+|---|---|
+| `app.py` | Streamlit entry point and page flow |
+| `automatic_data_preprocessing.py` / `manual_data_preprocessing.py` | The two preprocessing modes |
+| `data_visualization.py` | Plots and summary statistics |
+| `automatic_classification.py` / `automatic_regression.py` | Train and rank several models |
+| `manual_classification_algorithm.py` / `manual_regression_algorithm.py` | Train one chosen model |
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Mostafa-Tarek-00/Streamlit-ML-Toolkit.git
-   ```
+## Run it
 
-2. Install the required libraries by running:
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn PySimpleGUI xgboost streamlit
-   ```
+Python 3.10 or 3.11 (the pinned scikit-learn 1.2.2 has no wheels for newer versions):
 
-3. Run the `app.py` script to launch the Streamlit-ML-Toolkit:
-   ```bash
-   streamlit run app.py
-   ```
-   
-4. Follow the interactive GUI prompts to preprocess data, select columns, choose the target column, and run the selected algorithm.
+```bash
+git clone https://github.com/Mostafa-Tarek-00/Streamlit-ML-Toolkit.git
+cd Streamlit-ML-Toolkit
+pip install -r requirements.txt "pandas<3"
+streamlit run app.py
+```
 
-## Usage
+**Note:** use pandas 2.x. pandas 3 reads text columns with a new `str` type that the preprocessing doesn't detect yet, so a text target would be treated as numeric.
 
-1. Launch the app by running the `app.py` script.
-2. Select a dataset file in CSV or Excel format.
-3. Preprocess the data by handling missing values and label encoding.
-4. Choose columns to drop if necessary.
-5. Select the target column for your task.
-6. Choose between a classification or regression task.
-7. Select an algorithm from the available options.
-8. After running the algorithm, the app will display evaluation metrics.
+## Roadmap
 
-## Contributing
-
-welcome contributions to improve this project. To contribute, please follow these guidelines:
-
-1. **Fork the Repository:** Click the "Fork" button at the top right of this repository's page.
-
-2. **Create a New Branch:** Create a new branch for your feature or bug fix with a descriptive name.
-
-3. **Make Changes:** Make your changes in your forked repository. Please ensure that your code adheres to the project's coding standards.
-
-4. **Commit Changes:** Commit your changes with clear and descriptive commit messages.
-
-5. **Push Changes:** Push your changes to your forked repository.
-
-6. **Submit a Pull Request:** Submit a pull request to the main repository. In your pull request, describe the changes you've made and provide any relevant context.
-
-7. **Review and Feedback:** The project maintainers will review your pull request, provide feedback, and work with you to address any issues.
-
-## Project Coming Updates
-
-- **First**: Introduced user-configurable parameters, including handling unbalanced data columns, improved data preprocessing, and enhanced visualization options.
-- **Second**: Introduced user-configurable parameters, including handling unbalanced data columns, improved data preprocessing, and enhanced visualization options. Users can now adjust model parameters and combine multiple models for better results.
-
-## Note
-
-- The project is intended for educational purposes and might require further refinement for production use.
-- The available algorithms and evaluation metrics can be extended based on your needs.
-
+- Support the pandas 3 string type.
+- Handle unbalanced classes and let users tune model parameters.
+- Combine models (ensembles) and export the trained model.
