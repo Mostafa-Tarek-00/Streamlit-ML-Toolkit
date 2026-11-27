@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from column_types import is_text
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 def preprocess_data(df):
@@ -8,7 +9,7 @@ def preprocess_data(df):
     st.write(df.dtypes)
 
     for column_name in df.columns:
-        if df[column_name].dtype == 'object':
+        if is_text(df[column_name]):
             converted_column = pd.to_numeric(df[column_name], errors='coerce')
             if not converted_column.isna().all():
                 df[column_name] = converted_column
@@ -43,7 +44,7 @@ def preprocess_data(df):
             fill_nulls(column, column_name)
 
     for column_name in df.columns:
-        if df[column_name].dtype == 'object':
+        if is_text(df[column_name]):
             label_encoder = LabelEncoder()
             encoded_values = label_encoder.fit_transform(df[column_name])
             df[column_name] = encoded_values

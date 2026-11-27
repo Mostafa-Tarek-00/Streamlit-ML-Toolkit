@@ -45,15 +45,14 @@ Python 3.10 or 3.11 (the pinned scikit-learn 1.2.2 has no wheels for newer versi
 ```bash
 git clone https://github.com/Mostafa-Tarek-00/Streamlit-ML-Toolkit.git
 cd Streamlit-ML-Toolkit
-pip install -r requirements.txt "pandas<3"
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-**Note:** use pandas 2.x. pandas 3 reads text columns with a new `str` type that the preprocessing doesn't detect yet, so a text target would be treated as numeric.
+**Note:** `requirements.txt` pins pandas below 3, next to scikit-learn 1.2.2. The preprocessing also recognizes pandas 3's new `str` text columns (`column_types.py`), so moving to pandas 3 later needs no code change there.
 
 ## Roadmap
 
-- Support the pandas 3 string type.
 - Handle unbalanced classes and let users tune model parameters.
 - Combine models (ensembles) and export the trained model.
 
