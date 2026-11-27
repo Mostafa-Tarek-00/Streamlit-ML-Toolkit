@@ -56,3 +56,7 @@ streamlit run app.py
 - Support the pandas 3 string type.
 - Handle unbalanced classes and let users tune model parameters.
 - Combine models (ensembles) and export the trained model.
+
+## License
+
+[MIT](LICENSE)
