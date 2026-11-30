@@ -7,6 +7,8 @@ Upload a CSV or Excel file and go from raw data to a compared set of trained mod
   <br><sub>Automatic modelling on the Iris dataset: seven classifiers ranked, with a dummy baseline for reference</sub>
 </p>
 
+**Demo video (1 min):** [watch on YouTube](https://www.youtube.com/watch?v=EVEbTLVU-Ws)
+
 ## Features
 
 **Preprocessing, two modes**
